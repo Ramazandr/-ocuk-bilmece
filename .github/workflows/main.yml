@@ -1,0 +1,33 @@
+name: AAB Build
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Build
+        run: |
+          unzip -o *.zip -d extracted
+          DIR=$(dirname "$(find extracted -name pubspec.yaml -not -path '*__MACOSX*' | head -n 1)")
+          echo "Proje klasoru: $DIR"
+          cd "$DIR"
+          flutter pub get
+          flutter build appbundle --release
+          flutter build apk --release
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          cp build/app/outputs/bundle/release/*.aab "$【entity-GITHUB¦canonical_name=GitHub】_WORKSPACE/output/"
+          cp build/app/outputs/flutter-apk/*.apk "$GITHUB_WORKSPACE/output/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oyun-aab-apk
+          path: output/
