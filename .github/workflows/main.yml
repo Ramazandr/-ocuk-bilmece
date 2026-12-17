@@ -15,6 +15,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: '3.29.3'
       - name: Build
         run: |
           unzip -o *.zip -d extracted
@@ -25,7 +26,7 @@ jobs:
           flutter build appbundle --release
           flutter build apk --release
           mkdir -p "$GITHUB_WORKSPACE/output"
-          cp build/app/outputs/bundle/release/*.aab "$【entity-GITHUB¦canonical_name=GitHub】_WORKSPACE/output/"
+          cp build/app/outputs/bundle/release/*.aab "$GITHUB_WORKSPACE/output/"
           cp build/app/outputs/flutter-apk/*.apk "$GITHUB_WORKSPACE/output/"
       - uses: actions/upload-artifact@v4
         with:
